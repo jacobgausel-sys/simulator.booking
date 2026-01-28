@@ -1,0 +1,104 @@
+:root {
+  --golf-green: #2d5a27;
+  --dark-green: #1a3517;
+  --booked-red: #ef4444;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f0f2f5;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#app {
+  width: 100%;
+  max-width: 450px; /* Gjør den smal og proff */
+  background: white;
+  min-height: 100vh;
+  box-shadow: 0 0 30px rgba(0,0,0,0.1);
+}
+
+.golf-banner {
+  background: linear-gradient(to bottom, var(--golf-green), var(--dark-green));
+  padding: 50px 20px 40px;
+  text-align: center;
+  color: white;
+}
+
+.golf-scene { position: relative; height: 50px; margin-bottom: 10px; }
+.flag { font-size: 40px; }
+.ball {
+  width: 12px; height: 12px; background: white; border-radius: 50%;
+  position: absolute; left: 48%; bottom: 5px; box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.content-area {
+  padding: 20px;
+  margin-top: -25px;
+  background: white;
+  border-radius: 30px 30px 0 0;
+}
+
+.calendar-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #23395d; color: white; padding: 10px 15px;
+  border-radius: 15px; margin-bottom: 20px;
+}
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.slot {
+  background: #f8fafc; border-radius: 15px; padding: 15px;
+  text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.slot.booked { background: var(--booked-red) !important; color: white !important; }
+
+/* MODAL - Fikser at den ikke havner på utsiden */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 9999; /* Tvinger den foran alt */
+  left: 0; top: 0; width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.7); /* Gjør bakgrunnen mørk */
+}
+
+.modal-content {
+  background-color: white;
+  margin: 15% auto;
+  padding: 30px;
+  border-radius: 25px;
+  width: 80%;
+  max-width: 350px;
+  text-align: center;
+}
+
+.save-btn { background: #55a630; color: white; border: none; padding: 12px 20px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+.cancel-btn { background: #e2e8f0; border: none; padding: 12px 20px; border-radius: 10px; margin-left: 10px; cursor: pointer; }
+/* Gjør navnefeltet i booking-boksen større og mer mobilvennlig */
+#userName {
+  width: 100%;           /* Bruker hele bredden i modalen */
+  padding: 15px;         /* Mer luft inni boksen for fingre */
+  font-size: 16px;       /* Forhindrer auto-zoom på iPhone */
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-sizing: border-box; /* Sikrer at padding ikke dytter boksen ut på siden */
+}
+
+/* Gjør også knappene i booking-vinduet litt mer robuste */
+.modal-buttons {
+  display: flex;
+  flex-direction: column; /* Stabler knappene på mobil for enklere trykking */
+  gap: 10px;
+}
+
+.modal-buttons button {
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  margin: 0;             /* Fjerner gamle marginer */
+}
